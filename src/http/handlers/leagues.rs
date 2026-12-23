@@ -3,7 +3,7 @@ use laravel::model::create;
 use laravel::prelude::*;
 
 // Models
-use crate::models::{Bowler, League};
+use crate::models::{Bowler, League, Team};
 
 /**
  * CRUD functions for leagues
@@ -60,10 +60,16 @@ pub async fn show(league: League) -> laravel::Result<Page> {
         .order_by(Bowler::id.desc())
         .get()
         .await?;
+    let teams = Team::query()
+        .filter(Team::league_id.eq(league.id))
+        .with(Team::bowlers)
+        .order_by(Team::name)
+        .get()
+        .await?;
 
     Ok(inertia::render(
         "Leagues/League",
-        props! { league, bowlers, available_bowlers },
+        props! { league, bowlers, available_bowlers, teams },
     ))
 }
 

@@ -49,9 +49,9 @@ pub async fn create() -> Page {
 }
 
 pub async fn store(Valid(input): Valid<StoreBowler>) -> laravel::Result<Redirect> {
-    let bowler = create!(Bowler { ..input }).await?;
+    create!(Bowler { ..input }).await?;
 
-    Ok(redirect!(show, &bowler))
+    Ok(redirect!(index))
 }
 
 pub async fn show(bowler: Bowler) -> Page {

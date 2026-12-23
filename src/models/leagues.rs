@@ -1,7 +1,7 @@
-use laravel::model::{BelongsToMany, join_row, model};
+use laravel::model::{BelongsToMany, HasMany, join_row, model};
 use laravel::time::Timestamp;
 
-use crate::models::Bowler;
+use crate::models::{Bowler, Team};
 
 #[join_row(table = "bowler_leagues")]
 pub struct BowlerLeague {
@@ -21,4 +21,6 @@ pub struct League {
     pub updated_at: Timestamp,
     #[belongs_to_many]
     pub bowlers: BelongsToMany<Bowler, BowlerLeague>,
+    #[has_many]
+    pub teams: HasMany<Team>,
 }
