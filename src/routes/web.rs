@@ -1,7 +1,7 @@
 use laravel::auth::{Authenticate, RedirectIfAuthenticated};
 use laravel::prelude::*;
 
-use crate::http::handlers::{auth, bowlers, users, admin_dashboard};
+use crate::http::handlers::{admin_dashboard, auth, bowlers, league_bowlers, leagues, users};
 
 pub fn routes(route: &mut Router) {
 
@@ -21,6 +21,10 @@ pub fn routes(route: &mut Router) {
         route.put("/bowlers/{id}", bowlers::update);
         route.delete("/bowlers/{id}", bowlers::destroy);
 
+        route.get("/leagues", leagues::index);
+        route.post("/leagues", leagues::store);
+        route.get("/leagues/{league}", leagues::show);
+        route.post("/leagues/{league}/bowlers", league_bowlers::store);
         route.get("/admin-dashboard", admin_dashboard::show);
     });
     

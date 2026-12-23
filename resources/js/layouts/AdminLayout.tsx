@@ -4,7 +4,7 @@ import { Link } from '@inertiajs/react';
 // Assets
 import BobImage from '../../images/BobAtTheLanes.jpeg';
 
-type AdminTab = 'dashboard' | 'bowlers' | 'users' | 'settings';
+type AdminTab = 'dashboard' | 'bowlers' | 'leagues' | 'users' | 'settings';
 
 interface Props {
     activeTab: AdminTab;
@@ -14,6 +14,7 @@ interface Props {
 const tabs: { id: AdminTab; label: string; href: string | null }[] = [
     { id: 'dashboard', label: 'Dashboard', href: '/admin-dashboard' },
     { id: 'bowlers', label: 'Bowlers', href: '/bowlers' },
+    { id: 'leagues', label: 'Leagues', href: '/leagues' },
     { id: 'users', label: 'Users', href: null },
     { id: 'settings', label: 'Settings', href: null },
 ];
